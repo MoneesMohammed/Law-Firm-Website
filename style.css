@@ -1,0 +1,2058 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root{
+    --navbar-color: #101C2C;
+    --line-color : #C5A46D;
+    --bg-color:#526171;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.page {
+    display: grid;
+    grid-template-areas:
+        "navbar"
+        "main"
+        "footer";
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    padding: 2px;
+}
+
+/* <main> */
+main{
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    
+    /* height: auto;*/ 
+    /* width: 50%;  */
+    
+}
+/* </main> */
+
+/* <navbar> */
+
+.navbar {
+    background-color: var(--navbar-color);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 1.5rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    padding: 1rem;
+}
+
+.nav-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-bar a {
+    color: white;
+    text-decoration-color: var(--line-color); 
+    margin: 0 1rem;
+    padding: 0.5rem;
+}
+
+.nav-bar a:hover {
+    text-decoration: underline;
+    color: var(--line-color); 
+    text-decoration-color: var(--line-color); 
+    transition: text-decoration-color 0.3s ease; 
+    text-decoration-thickness: 4px;
+    text-underline-offset: 10px;
+    
+}
+
+.header {
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+
+    display: flex;          
+    align-items: center;    
+    gap: 12px;
+    
+    height: 80px;
+    padding: 0 30px;
+
+    color: white;
+}
+
+.logo-icon {
+    width: 90px;
+    height: 75px;
+
+    background-image: url("Images/image_sprites_2.png");
+    background-size: 1000% 400%;
+    background-position: 1% 1%;
+    background-repeat: no-repeat;
+
+    margin-top: -4%;
+}
+
+.header span {
+    font-size: 24px;
+    font-family: Georgia, serif; 
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;    /* هذا السطر هو المسؤول عن جعل الكلام فوق بعض */
+  color: #ffffff;
+  font-family: Georgia, serif; 
+  font-weight: bold;
+  font-size: 24px;
+  line-height: 1.1;          /* لتقليل المسافة العمودية بين الكلمتين */
+}
+
+.logo-text:hover{
+    color: var(--line-color);
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;                                          /* المسافة بين الأيقونة والنص */
+  
+  padding: 16px 23px;                                /* 13px 21px; تكبير حجم الزر من الداخل */
+  font-size: 16px;                                   /* تصغير حجم النص بداخل الزر */
+  font-weight: 600;
+  font-family: Arial, sans-serif;
+  
+  color: #1c1915;                                    /* لون النص والأيقونة الداكن */
+  background: linear-gradient(180deg, #f3d78a 0%, #dfb85e 100%); /* التدرج الذهبي */
+  border: none;
+  border-radius: 6px;                                /* استدارة الحواف */
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.nav-btn:hover {
+  opacity: 0.8;                                      /* تأثير بسيط عند مرور الماوس */
+}
+
+.nav-btn:active {
+    transform: scale(0.99);
+}
+
+/* </navbar> */
+
+/* <hero>  */
+.hero {
+    color: #fff;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    /* border-radius: 30px; */
+
+    background-image: url("Images/hero-bg_1.png");
+    background-repeat: no-repeat;  
+    background-size: 100% 100%;  /* auto 2541px 723px;*/     
+    /* 
+    background-position: 40% 30%; 
+    min-height: clamp(250px, 50vh, 600px); */
+    height: 715px; /*50% */
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    padding: clamp(10px, 3vw, 30px);
+    padding-bottom: 0px ;
+    box-sizing: border-box;
+    
+}
+
+@media (max-width: 768px) {
+    .hero {
+        /* تعديل تمركز الصورة في الموبايل لإظهار الجزء الأهم */
+        background-position: 35% center;
+        min-height: 40vh;
+        border-radius: 12px;
+    }
+}
+
+.hero-content{
+    border-radius: 30px;
+    /* border: red solid 2px; */
+    padding-left: clamp(20px, 15vw, 380px);
+
+    height: 100%;
+    width: 88%;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    flex: 1;
+    gap: 1rem;
+}
+
+.hero-subtitle{
+    background-image: linear-gradient(180deg, #f3d78a 0%, #dfb85e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent; 
+}
+
+.hero-content h1{
+  display: flex;
+  flex-direction: column;    /* هذا السطر هو المسؤول عن جعل الكلام فوق بعض */
+
+  color: #ffffff;
+  font-family: Georgia, serif; 
+  font-weight: bold;
+  
+  line-height: 1.1;          /* لتقليل المسافة العمودية بين الكلمتين */
+
+  margin: 10px 0px;
+}
+
+.hero-content pre{
+    margin-top: 30px;
+}
+
+.practice-btn {
+    background-color: #0b162230; 
+    color: #a7883e;           
+    font-family: Arial, sans-serif;
+    
+    font-size: 16px;                                  
+    font-weight: 600;
+  
+    padding: 16px 43px; /* 13px 40px; */
+    border-radius: 6px;
+    cursor: pointer;
+
+    border: 1.5px solid #a89977;
+    transition: all 0.3s ease;
+}
+
+.practice-btn:hover {
+    background: linear-gradient(180deg, #f3d78a 0%, #dfb85e 100%);
+    color: #0b1622;
+    opacity: 0.8;
+}
+
+.practice-btn:active {
+    transform: scale(0.99);
+}
+
+.hero-buttons{
+  margin-top: 60px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: start;
+  gap: 25px;         
+}
+
+.hero-features{
+  margin-top: 50px;
+  flex: 1 1 70px;  
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  
+  
+  gap: 2rem;  
+
+  font-size: 1.7rem;
+}
+
+.feature-item{
+  position: relative;  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 14px;  
+}
+
+.feature-item svg{
+    color: #C9A469;
+    fill: none;       
+}
+
+.feature-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0; /* يضع الخط على الحافة اليمنى للعنصر */
+    top: 50%;
+    transform: translateY(-50%); /* يوسّط الخط عمودياً بدقة */
+    width: 3px;       /* سمك الخط */
+    height: 50px;     /* طول الخط */
+    background-color: #c9a46986; /* لون ذهبي خافت */
+}
+
+/* </hero>  */
+/* <about> */
+
+.about{
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    height: 500.25px;
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    padding: clamp(10px, 2vw, 20px);
+    padding-top: 30px ;
+    box-sizing: border-box;
+
+    color: #000;
+    background-color: #fff;
+}
+
+.about-content{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+}
+
+.flex-container {
+ box-sizing: border-box;   
+ display: flex;
+ flex-direction: column;
+ /* justify-content: flex-start; */
+ align-items: stretch;
+ flex: 1;
+ gap: 1rem;
+
+ padding-left: 30px;
+}
+
+.flex-container > *:not(.about-subtitle) {
+  padding-left: 45px;
+}
+
+.flex-container pre{
+ white-space: pre-wrap;       /* يجبر النص على الالتفاف والنزول لسطر جديد */
+ word-wrap: break-word;       /* يكسر الكلمات الطويلة إذا لزم الأمر */
+ overflow-wrap: break-word;   /* دعم إضافي للمتصفحات الحديثة */
+ max-width: 100%;             /* يمنع العنصر من تجاوز عرض الحاوية */
+ box-sizing: border-box;      /* يحسب أي حشوة (padding) من ضمن العرض */
+
+}
+
+.about-image{
+    width: fit-content;
+    line-height: 0;
+}
+
+.about-image img{
+    border: 1px solid #7e7e7e;
+    border-radius: 16px;
+    filter: drop-shadow(5px 5px 8px rgba(0,0,0,0.3));      
+    display: block; 
+    width: 100%;
+    max-width:  750px;
+    height: auto;
+    /* margin-left: clamp(1rem, 23vw, 90px); */
+    
+}
+
+.LearnMore-btn{
+   
+    background-color: #ecddba;
+    color: #000;
+    font-family: Arial, sans-serif;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1.5px solid #eacb83;
+    transition: all 0.3s ease;
+
+    /* التعديلات لجعل الزر متجاوباً (Responsive) */
+    font-size: clamp(14px, 2.5vw, 16px); /* يتغير حجم الخط تلقائياً بين 14px و 16px */
+    padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 5vw, 4rem); /* تتقلص المسافة الجانبية في الشاشات الصغيرة */
+    max-width: 100%; /* يمنع الزر من تجاوز عرض العنصر الأب */
+    display: inline-block;
+    text-align: center;
+}
+
+.LearnMore-btn:hover {
+    background: linear-gradient(180deg, #f3d78a 0%, #dfb85e 100%);
+    color: #0b1622;
+    opacity: 0.9;
+}
+
+.LearnMore-btn:active {
+    transform: scale(0.99);
+}
+
+.about-features{
+  /* margin-top: 50px; */
+  flex: 1 1 70px;  
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  
+  
+  gap: 2rem;  
+
+  font-size: 1.7rem;
+}
+
+.about-item{
+  display: inline-flex;
+  align-items: center;
+  justify-content: start;
+  flex: 1;
+  gap: 14px;  
+}
+
+.about-item div{
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.about-subtitle {
+  display: inline-block; /* لضمان أخذ أبعاد النص بدقة */
+  border-left: 10px solid #b89758; /* سمك ولون الخط الذهبي */
+  padding-left: 30px; /* المسافة بين الخط والنص */
+  line-height: 1.2; /* للتحكم في طول الخط ليتناسب مع ارتفاع النص */
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.about-subtitle span{
+    color: #af8c50;
+    font-weight: bold;
+}
+
+.about-subtitle h1{
+    font-family: Georgia, serif; 
+}
+
+/* </about> */
+/* <practice-areas> */
+.practice-areas{
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 470px;
+    
+
+    padding: clamp(10px, 2vw, 20px);
+    padding-top: 30px ;
+
+    box-sizing: border-box;
+    color: #fff;
+
+    background-color: #192732;
+}
+
+.practice-areas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    
+    background-image: url("Images//practice-areas-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.3) 15%,
+        black 40%,
+        black 100%
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.3) 15%,
+        black 40%,
+        black 100%
+    );
+
+    z-index: -1;
+}
+
+
+
+
+.practice-areas-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.practice-areas-subtitle{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+    
+}
+
+.practice-areas-subtitle span{
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px; /* المسافة بين النص والخطوط */
+    color: #e1b978; /* اللون الذهبي */
+    font-size: 1.4rem;
+    font-weight: bold;
+    
+    letter-spacing: 2px; /* تباعد الحروف كما في الصورة */
+}
+
+.practice-areas-subtitle span::before,
+.practice-areas-subtitle span::after {
+  content: "";
+  width: 100px;  /* طول الخط */
+  height: 1.5px; /* سُمك الخط */
+  background-color: #e1b978; /* لون الخط */
+}
+
+.practice-areas-subtitle h1{
+    font-family: Georgia, serif; 
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.practice-areas-features{
+  flex: 1 1 90px;  
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+ 
+  gap: 2rem;  
+  font-size: 1rem;
+}
+
+.practice-areas-item{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 8px;  
+
+  background-color: #16252f;
+  box-shadow: 5px 5px 11px rgba(0,0,0,0.2);  
+  border: #526171 solid 2px;
+  border-radius: 20px;
+  text-align: center;  
+  padding: 10px 30px;
+}
+
+.practice-areas-item p {margin: 10px;}
+    
+.practice-areas-item span {font-size: 1.6rem;}
+
+.practice-areas-item a{
+    color: #f5bf62;
+    padding-top:  5px ;
+    padding-bottom:  5px ;
+}
+
+.practice-areas-item a:hover{
+    color: #b79150;
+}
+
+/* </practice-areas> */
+
+/* <why-choose> */
+
+.why-choose{
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    height: 300px;
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    padding: clamp(10px, 2vw, 20px);
+    padding-top: 30px ;
+    box-sizing: border-box;
+
+    color: #000;
+    background-color: #fff;
+}
+
+.why-choose-content{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+}
+
+.subtitle-content > *:not(.why-choose-subtitle) {
+  padding-left: 45px;
+}
+
+.why-choose-subtitle{
+  display: inline-block; /* لضمان أخذ أبعاد النص بدقة */
+  border-left: 10px solid #e1b363; /* سمك ولون الخط الذهبي */
+  padding-left: 30px; /* المسافة بين الخط والنص */
+  line-height: 1.2; /* للتحكم في طول الخط ليتناسب مع ارتفاع النص */
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    
+}
+
+.why-choose-subtitle span{
+    color: #e1b363;
+    font-weight: bold;
+}
+
+.why-choose-subtitle h1{
+    font-family: Georgia, serif; 
+}
+
+.subtitle-content{
+    border-right: gold solid 2px;
+    padding-right: 30px;
+    padding-left: clamp(2rem, 4vw, 7rem); /*180px*/
+    margin-right: 30px;
+
+
+    box-sizing: border-box;   
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 1rem;
+
+}
+
+.subtitle-content pre{
+ white-space: pre-wrap;       /* يجبر النص على الالتفاف والنزول لسطر جديد */
+ word-wrap: break-word;       /* يكسر الكلمات الطويلة إذا لزم الأمر */
+ overflow-wrap: break-word;   /* دعم إضافي للمتصفحات الحديثة */
+ max-width: 100%;             /* يمنع العنصر من تجاوز عرض الحاوية */
+ box-sizing: border-box;      /* يحسب أي حشوة (padding) من ضمن العرض */
+
+}
+
+.why-choose-features{
+  flex: 1 1 90px;  
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+ 
+  gap: clamp(1rem, 15vw, 13rem);
+  font-size: 1rem;
+}
+
+.why-choose-item{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  border-radius: 20px;
+  text-align: center;  
+  /* padding: 10px 30px; */
+}
+
+.why-choose-item p {margin: 10px;}
+    
+.why-choose-item span {font-size: 1.6rem; font-weight: bold; }
+    
+
+
+/* </why-choose> */
+
+/* <statistics> */
+
+.statistics{
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    height: 120px;
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    padding: clamp(10px, 2vw, 20px);
+    
+    box-sizing: border-box;
+
+    color: #000;
+    background-color: #ebe3d6;
+}
+
+.statistics-features{
+  flex: 1 1 90px;  
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+ 
+  gap: 1rem;  
+  font-size: 1rem;
+}
+
+.statistics-item{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 14px;  
+}
+
+.statistics-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0; /* يضع الخط على الحافة اليمنى للعنصر */
+    top: 50%;
+    transform: translateY(-50%); /* يوسّط الخط عمودياً بدقة */
+    width: 3px;       /* سمك الخط */
+    height: 60px;     /* طول الخط */
+    background-color: #0c0c0cf3; /* لون ذهبي خافت */
+}
+
+.statistics-item div{
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.statistics-item b{font-size: 2.5rem;}
+.statistics-item span{font-size: 1.2rem;}
+
+/* </statistics> */
+/* <testimoials> */
+.testimoials{
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    height: 260px;
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    padding: clamp(10px, 2vw, 20px);
+    
+    box-sizing: border-box;
+
+    color: #fff;
+    background-color: #0f1922;
+}
+
+.testimoials-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.testimoials-subtitle{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+    
+}
+
+.testimoials-subtitle span{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px; /* المسافة بين النص والخطوط */
+    color: #fff; /* اللون الذهبي */
+    font-size: larger;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    
+    letter-spacing: 1px; /* تباعد الحروف كما في الصورة */
+}
+
+.testimoials-subtitle span::before,
+.testimoials-subtitle span::after {
+  content: "";
+  width: 100px;  /* طول الخط */
+  height: 1.5px; /* سُمك الخط */
+  background-color: #e1b978; /* لون الخط */
+}
+
+.testimoials-features{
+  flex: 1 1 90px;  
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+ 
+  gap: 6rem;  
+  font-size: 1rem;
+}
+
+.testimoials-item{
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  
+  gap: 8px;  
+
+  background-color: #16252f;
+  box-shadow: 5px 5px 11px rgba(0,0,0,0.2);  
+  border: #526171 solid 2px;
+  border-radius: 20px;
+  text-align: center;  
+  padding: 10px 0px;
+  padding-right: 30px ;
+}
+
+.quote-container {
+  display: flex;
+  align-items: center; /* لمحاذاة الأيقونة مع السطر الأول في الأعلى */
+  gap: 8px; 
+}
+
+.quote-container p {
+  margin: 0;
+  color: #e2e8f0;          /* لون أبيض مائل للرمادي الفاتح كما في الصورة */
+  font-family: 'Inter', 'Segoe UI', sans-serif; /* خط حديث ونظيف */
+  font-size: 16px;
+  line-height: 1.5;        /* تباعد مريح بين السطرين */
+  max-width: 340px;        /* تحديد العرض لإجبار النص على النزول لسطر جديد بعد كلمة truly */
+  text-align: left;        /* محاذاة النص لليسار */
+  direction: ltr;          /* لضمان ظهور علامة التعجب وعلامة الاقتباس في مكانها الصحيح */
+}
+
+.author-info{
+  display: flex;
+  align-items: flex-end; /* لمحاذاة الأيقونة مع السطر الأول في الأعلى */
+  gap: 8px; 
+  margin-left: 1.8rem; ;
+}
+
+.quote-footer{
+  display: flex;
+  justify-content: space-between; /* يضع اسم العميل في أقصى اليسار والنجوم في أقصى اليمين */
+  align-items: center;            /* لمحاذاة الأيقونة والاسم والنجوم على خط أفقي واحد */
+  width: 100%;
+  direction: ltr;                 /* لضمان ترتيب العناصر من اليسار لليمين كما في الصورة */
+  
+}
+
+.stars-icon{
+    width: 100px ;
+    height: 50px;
+ color: gold;
+  display: flex;
+  align-items: center;
+}
+
+/* </testimoials> */
+
+/* <insights> */
+
+.insights{
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    height: 465px;
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    padding: clamp(10px, 2vw, 20px);
+    padding-top: 30px ;
+    box-sizing: border-box;
+
+    color: #000;
+    background-color: #fff;
+}
+
+.insights-content{
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    gap: 2rem;
+}
+
+/* .insights-content > *:not(.insights-subtitle-content) {
+  align-self: center;
+} */
+
+.insights-subtitle-content{
+  /* يتناقص فوراً مع كل بيكسل تصغره في الشاشة */
+  padding-left: clamp(1rem, calc(24vw - 6rem), 3rem);
+  padding-right: clamp(1rem, 3vw, 1.875rem);
+  margin-right: clamp(0rem, calc(18vw - 5rem), 10.375rem);
+  box-sizing: border-box;
+  width: 100%;                                    /* يضمن أخذ العرض المتاح بالكامل */
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;                          /* الأفضل كتابتها flex-end لدعم كافة المتصفحات */
+  flex-wrap: wrap;                                /* يسمح بنزول العناصر تحت بعضها إذا ضاقت الشاشة */
+  gap: 1.5rem;
+}
+
+.insights-subtitle span{
+    color: #e1b363;
+    font-weight: bold;
+}
+
+.insights-subtitle h1{
+    font-family: Georgia, serif; 
+}
+
+.insights-subtitle-content a{
+    padding: 0px;
+}
+
+.insights-subtitle{
+  display: inline-block; /* لضمان أخذ أبعاد النص بدقة */
+  border-left: 10px solid #e1b363; /* سمك ولون الخط الذهبي */
+  padding-left: 20px; /* المسافة بين الخط والنص */
+  line-height: 1.2; /* للتحكم في طول الخط ليتناسب مع ارتفاع النص */
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.insights-features{
+    flex: 1 1 90px;  
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+ 
+    gap: 3rem;  
+    font-size: 1rem;
+    
+}
+
+/* card */
+.insights-item{ 
+  width: 500px;
+  border-radius: 13px;
+  overflow: hidden;/*  لإخفاء أي زوائد خارج حدود البطاقة الدائرية */
+  border: 1px solid #e0e0e0;
+
+    display: flex;
+    flex-direction: column;
+    /* align-items: flex-start; */
+    gap: 1rem;
+
+    
+}
+
+
+.insights-image{
+  border-radius: 13px;
+    
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+}
+
+.insights-image img{
+    border: 1px solid #7e7e7e;
+    border-radius: 13px;
+    
+    width: 100%;
+    height: auto;
+  
+}  
+
+.card-content{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0px 20px 10px;
+    
+}
+
+.card-content h4{
+    font-family: Georgia, serif;
+    font-size: larger;
+    line-height: 1.2;
+}
+
+.date-card{
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+}
+
+.date-card .date{
+    display: flex;
+    gap: 0.4rem;
+}
+
+.date-card .date svg{
+    color: #ba9962;
+}
+
+.date-card a{
+    font-weight: bold;
+    padding: 0px;
+}
+
+
+/* </insights> */
+/* <contact> */
+.contact{
+    
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    
+    position: relative;
+    isolation: isolate;
+    
+    width: 100%;
+    min-height: 220px;
+
+    padding: clamp(10px, 2vw, 20px);
+    padding-top: calc(clamp(10px, 2vw, 20px) + 30px);
+
+    box-sizing: border-box;
+    color: #fff;
+
+    background-color: #051521;
+    
+}
+
+.contact::before {
+    content: "";
+    position: absolute;
+    
+    inset: 0;
+    
+    background-image: url("Images/consultation-bg.png");
+    background-size: cover;
+    background-position:  calc(50% - clamp(0px, 38vw, 560px)) calc(50% - clamp(20px, 10vw, 140px));
+    background-repeat: no-repeat;
+
+    -webkit-mask-image: linear-gradient(
+        to left,
+        transparent 0%,
+        rgba(0, 0, 0, 0.3) 15%,
+        black 40%,
+        black 100%
+    );
+
+    mask-image : linear-gradient(
+        to left,
+        transparent 0%,
+        rgba(0, 0, 0, 0.3) 15%,
+        black 40%,
+        black 100%
+    );
+
+    z-index: -1;
+}
+
+.contact-content{
+    display: flex;
+    flex-direction: row;
+    /* align-items: center; */
+    gap: 2rem;
+    justify-content: space-evenly;
+}
+
+.contact-subtitle-content{
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact-subtitle-content pre{
+    font-size: 1.2rem;
+}
+
+.contact-subtitle-content h2{
+    font-family: Georgia, serif; 
+}
+
+.contact-form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem; /* المسافة الرأسية بين الصف الأول والثاني */
+    width: 100%;
+    max-width: 900px; /* يمكنك تعديل العرض الكلي للفورم حسب تصميمك */
+    box-sizing: border-box;
+}
+
+.row1{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; /* المسافة الأفقية بين الحقول */
+}
+
+.row2 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+}
+
+
+.inputBx {
+    display: flex;
+    align-items: center; /* لتوسيط الأيقونة والنص عمودياً */
+    gap: 12px; /* المسافة بين الأيقونة وكلمة Full Name */
+    background-color: #efefef; /* لون الخلفية الفاتح كما في الصورة */
+    border-radius: 6px; /* استدارة الحواف */
+    padding: 12px 15px; /* المساحة الداخلية للصندوق */
+    width: 100%;
+    max-width: 350px;
+    box-sizing: border-box;
+    border: 1px solid transparent; /* إطار شفاف يمنع اهتزاز الصندوق عند التحديد */
+    transition: border-color 0.2s;
+}
+
+/* تأثير بسيط عند الضغط للكتابة داخل الحقل */
+.inputBx:focus-within {
+    border-color: #888;
+    background-color: #ffffff;
+}
+
+.inputBx svg {
+    color: #333; /* لون الأيقونة الداكن */
+    flex-shrink: 0; /* لمنع انكماش الأيقونة إذا كان النص طويلاً */
+}
+
+.inputBx input {
+    border: none; /* إزالة الإطار الافتراضي للإنبوت */
+    background: transparent; /* جعل خلفية الإنبوت شفافة لتأخذ لون الحاوية */
+    outline: none; /* إزالة التحديد الأزرق الافتراضي عند النقر */
+    width: 100%;
+    font-size: 15px;
+    color: #333; /* لون النص الذي سيكتبه المستخدم */
+}
+
+.inputBx input::placeholder {
+    color: #777; /* لون كلمة Full Name */
+}
+
+
+.select-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 600px; /* عدل العرض حسب تصميم صفحتك */
+}
+
+.select-wrapper select {
+  width: 100%;
+  padding: 14px 45px; /* مسافة يمين ويسار لعدم تداخل النص مع الأيقونات */
+  font-size: 16px;
+  font-family: inherit;
+  color: #555555;
+  background-color: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+  
+  /* إخفاء السهم الافتراضي للمتصفح */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.select-wrapper select:focus {
+  border-color: #8c6d46;
+  background-color: #ffffff;
+}
+
+/* تنسيق أيقونة الميزان */
+.select-icon-left {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8c6d46; /* اللون الذهبي/البني للميزان */
+  pointer-events: none; /* يسمح بالضغط على القائمة من خلال الأيقونة */
+}
+
+/* تنسيق السهم الأيمن */
+.select-icon-right {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #333333;
+  pointer-events: none;
+}
+
+
+.bookNow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;                                          /* المسافة بين الأيقونة والنص */
+  
+  padding: 12px 33px;                                /* 13px 21px; تكبير حجم الزر من الداخل */
+  font-size: 16px;                                   /* تصغير حجم النص بداخل الزر */
+  font-weight: 600;
+  font-family: Arial, sans-serif;
+  
+  color: #1c1915;                                    /* لون النص والأيقونة الداكن */
+  background: linear-gradient(180deg, #f3d78a 0%, #dfb85e 100%); /* التدرج الذهبي */
+  border: none;
+  border-radius: 6px;                                /* استدارة الحواف */
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.bookNow-btn:hover {
+  opacity: 0.8;                                      /* تأثير بسيط عند مرور الماوس */
+}
+
+.bookNow-btn:active {
+    transform: scale(0.99);
+}
+
+@media (max-width: 768px) {
+    .row1,
+    .row2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+/* </contact> */
+/* <footer> */
+.footer {
+    grid-area: footer;
+    background-color: #0b131e; /* لون كحلي داكن جداً مطابق للصورة */
+    color: #ffffff;
+    padding: 3rem 5% 1.5rem;
+    font-family: sans-serif;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* الخط الفاصل الرفيع */
+}
+
+.footer-col h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    color: #ffffff;
+}
+
+/* تنسيق عمود الشعار */
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.8rem;
+}
+
+.brand-title {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Georgia', serif; /* خط كلاسيكي للشعار */
+    font-weight: bold;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+}
+
+.brand-tagline {
+    color: #cccccc;
+    font-size: 0.85rem;
+    margin-left: 30%;
+   
+}
+
+/* تنسيق الروابط السريعة */
+.links-grid {
+    display: flex;
+    gap: 3rem;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col li {
+    margin-bottom: 0.7rem;
+    font-size: 1.2rem;
+    color: #d1d5db;
+    
+    display: flex;
+    align-items: center; /* لمحاذاة السهم والنص عمودياً في المنتصف */
+    gap: 5px; /* لإضافة مسافة بسيطة بين السهم والكلمة */
+}
+
+.links-col a {
+    color: #d1d5db;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 0.2s;
+
+    padding: 0px;
+}
+
+.links-col a:hover {
+    text-decoration: underline;
+    color: var(--line-color); 
+    text-decoration-color: var(--line-color); 
+    transition: text-decoration-color 0.3s ease; 
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+
+.links-col .arrow {
+    color: #e2b44b; /* اللون الذهبي للأسهم */
+    font-weight: bold;
+    
+}
+
+/* تنسيق معلومات التواصل */
+.contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    /* margin-bottom: 0px; */
+}
+
+.contact-list svg {
+    flex-shrink: 0;
+}
+
+/* تنسيق أيقونات السوشيال ميديا */
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.social-icons a {
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s, transform 0.2s;
+    padding: 0px;
+}
+
+.social-icons a:hover {
+    color: #e2b44b;
+    transform: translateY(-2px);
+}
+
+/* تنسيق حقوق الملكية في الأسفل */
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    font-size: 1.1rem;
+    color: #d1d5db;
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .links-grid {
+        gap: 2rem;
+    }
+}
+
+
+/* </footer> */
+
+/* Optional: Responsive tweak – swap sidebar and footer positions on small screens */
+/* @media (max-width: 600px) {
+          .page {
+            grid-template-areas:
+              "header  header"
+              "main    main"
+              "sidebar sidebar"
+              "footer  footer";
+            grid-template-rows: 70px 1fr auto 70px;
+            grid-template-columns: 1fr;
+          }
+          .sidebar { order: 2; }
+        } */
+
+
+
+
+
+
+/* <icon> */
+
+.icon {
+    width: 64px; height: 64px; /* fixed viewport box for each symbol       */
+    color: #C9A469;
+    fill: none;               /* default gray color                       */
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:                /* smooth hover animation                   */
+      fill .2s,                /* ↳ fade color in 0.2 s                    */
+      transform .2s;           /* ↳ grow in 0.2 s                          */
+}
+
+.social-icon {
+    /* width: 72px;
+    height: 60px; */
+
+    width: 90px;
+    height: 77px;
+
+    background-image: url("Images/image_sprites_2.png");
+    background-repeat: no-repeat;
+    background-size: 1000% 400%;
+    
+}
+
+/* Row 1 */
+.Balance-Scale {
+    background-position: 1% 1%;
+    
+}
+.Courthouse    { background-position: 14.5% 1%; }
+.Gavel         { background-position: 26% 0%; }
+.Shield        { background-position: 38% 1%; }
+.Handshake     { background-position: 49% 1%; }
+.People        { background-position: 82% 1%; }
+.Award         { background-position: 72% 1%; }
+/* Row 2 */
+.Home          { background-position: 2% 35%; }
+.Buildings     { background-position: 11.111% 33.333%; }
+.Globe         { background-position: 26.6% 33.333%; }
+.Family        { background-position: 38% 33.333%; }
+.Calendar      { background-position: 92% 33.333%; }
+/* Row 3 */
+.Phone         { background-position: 0% 66.667%; }
+.Mail          { background-position: 11.111% 66.667%; }
+.Map           { background-position: 22.222% 66.667%; }
+.Trophy        { background-position: 82% 66.667%; }
+/* Row 4 */
+.Search        { background-position: 0% 100%; }
+.Filter        { background-position: 11.111% 100%; }
+.Settings      { background-position: 22.222% 100%; }
+
+.Quote-Icon {
+    background-image: url("Images/image_sprites_2.png");
+    background-repeat: no-repeat;
+    background-size: 1000% 400%;
+
+    width: 72px;
+    height: 60px;
+
+    background-position: 46.5% 74.9%;
+}
+/* </icon> */
+
+
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+/* General */
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+main {
+    width: 100%;
+    min-width: 0;
+}
+
+.hero,
+.about,
+.practice-areas,
+.why-choose,
+.statistics,
+.testimoials,
+.insights,
+.contact {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    aspect-ratio: auto;
+}
+
+
+/* ================================
+   Tablet - 1080px
+================================ */
+
+@media (max-width: 1711px) {
+    .why-choose-content {
+        flex-wrap: wrap;
+       
+    }
+
+    .subtitle-content{
+        border-right: hidden;
+    }
+
+    .why-choose-features{
+        justify-content: space-between;
+    }
+
+    .insights-subtitle-content{
+       padding-left: 1rem;  
+        
+    }  
+
+    .contact::before {
+    
+        background-position: center;
+    }
+
+}
+
+@media (max-width: 1130px) {
+
+    .hero,
+    .about,
+    .practice-areas,
+    .why-choose,
+    .statistics,
+    .testimoials,
+    .insights,
+    .contact {
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        aspect-ratio: auto;
+    }
+
+    /* Navbar */
+    .navbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .header {
+        padding: 0 10px;
+    }
+
+    .nav-bar {
+        flex-wrap: wrap;
+    }
+
+    .nav-bar a {
+        margin: 0 5px;
+        
+    }
+
+    .why-choose-content {
+        flex-wrap: wrap;
+    }
+
+    
+
+}
+
+/* ================================
+   Tablet - 1024px
+================================ */
+
+@media (max-width: 1024px) {
+
+    /* Navbar */
+    .navbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .header {
+        padding: 0 10px;
+    }
+
+    .nav-bar {
+        flex-wrap: wrap;
+    }
+
+    .nav-bar a {
+        margin: 0 5px;
+    }
+
+    /* Hero */
+    .hero {
+        min-height: 550px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 100%;
+        padding-left: 15%;
+    }
+
+    .hero-features {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    /* About */
+    .about-content {
+        flex-wrap: wrap;
+    }
+
+    .about-image {
+        width: 100%;
+    }
+
+    .about-image img {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .about-features {
+        flex-wrap: wrap;
+    }
+
+    /* Why Choose */
+    .why-choose-content {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .subtitle-content {
+        padding: 20px;
+        margin: 0;
+    }
+
+    .why-choose-features {
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    /* Cards */
+    .practice-areas-features,
+    .testimoials-features,
+    .insights-features {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: center;
+    }
+
+    .insights-subtitle-content {
+        padding: 0;
+        margin: 0;
+        flex-wrap: wrap;
+    }
+
+    .insights-item {
+        width: min(100%, 500px);
+    }
+
+    /* Contact */
+    .contact-content {
+        flex-wrap: wrap;
+    }
+
+    .contact-form {
+        max-width: 100%;
+    }
+
+}
+
+/* ================================
+   Mobile - 960px
+================================ */
+
+@media (max-width: 960px) {
+    .why-choose-content{
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ================================
+   Mobile - 768px
+================================ */
+
+@media (max-width: 768px) {
+
+    /* Navbar */
+    .navbar {
+        flex-direction: column;
+        padding: 15px 10px;
+    }
+
+    .header {
+        justify-content: center;
+        height: auto;
+        padding: 10px;
+    }
+
+    .logo-icon {
+        width: 65px;
+        height: 60px;
+        margin-top: 0;
+    }
+
+    .logo-text {
+        font-size: 20px;
+    }
+
+    .nav-bar {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav-bar a {
+        font-size: 14px;
+        padding: 8px;
+        margin: 0;
+    }
+
+    .nav-btn {
+        padding: 12px 18px;
+    }
+
+    /* Hero */
+    .hero {
+        min-height: 550px;
+        padding: 20px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero-content {
+        padding-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2rem, 7vw, 3rem);
+    }
+
+    .hero-content pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        margin-top: 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero-features {
+        margin-top: 25px;
+        flex-wrap: wrap;
+        font-size: 1rem;
+    }
+
+    .feature-item {
+        flex: 1 1 40%;
+    }
+
+    .feature-item::after {
+        display: none;
+    }
+
+    /* About */
+    .about-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .flex-container ,
+    .subtitle-content {
+        padding: 10px;
+    }
+
+    .flex-container > *:not(.about-subtitle) ,
+    .subtitle-content > *:not(.why-choose-subtitle) {
+        padding-left: 10px;
+    }
+
+
+    .about-image img {
+        width: 100%;
+        margin: 0;
+    }
+
+    .about-features {
+        flex-wrap: wrap;
+        font-size: 1rem;
+    }
+
+    .about-item {
+        flex: 1 1 40%;
+    }
+
+    /* Practice Areas */
+    .practice-areas-features {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .practice-areas-item {
+        width: 100%;
+    }
+
+    /* Why Choose */
+    .why-choose-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .subtitle-content {
+        border-right: none;
+        padding: 10px;
+        margin: 0;
+    }
+
+    .why-choose-features {
+        justify-content: center;
+        gap: 2rem;
+    }
+
+    /* Statistics */
+    .statistics-features {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .statistics-item {
+        justify-content: center;
+    }
+
+    .statistics-item::after {
+        display: none;
+    }
+
+    .statistics-item b {
+        font-size: 1.8rem;
+    }
+
+    .statistics-item span {
+        font-size: 0.9rem;
+    }
+
+    /* Testimonials */
+    .testimoials-features {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .testimoials-item {
+        width: 100%;
+        padding: 15px;
+    }
+
+    /* Insights */
+    .insights-subtitle-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .insights-features {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .insights-item {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    /* Contact */
+    .contact-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contact-subtitle-content {
+        gap: 1rem;
+    }
+
+    .contact-subtitle-content pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .row1,
+    .row2 {
+        grid-template-columns: 1fr;
+    }
+
+    .inputBx,
+    .select-wrapper {
+        max-width: 100%;
+    }
+
+    /* Footer */
+    .footer-top {
+        flex-direction: column;
+    }
+
+    .links-grid {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* ================================
+   Small Mobile - 480px
+================================ */
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 500px;
+        padding: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .practice-btn,
+    .LearnMore-btn {
+        width: 100%;
+        padding: 13px;
+    }
+
+    .feature-item {
+        flex: 1 1 100%;
+    }
+
+    .about-item {
+        flex: 1 1 100%;
+    }
+
+    .about-subtitle,
+    .why-choose-subtitle,
+    .insights-subtitle {
+        padding-left: 12px;
+        border-left-width: 5px;
+    }
+
+   .LearnMore-btn {
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+
+    .practice-areas-subtitle span {
+        gap: 10px;
+        font-size: 1rem;
+    }
+
+    .practice-areas-subtitle span::before,
+    .practice-areas-subtitle span::after {
+        width: 35px;
+    }
+
+    .testimoials-subtitle span {
+        gap: 10px;
+    }
+
+    .testimoials-subtitle span::before,
+    .testimoials-subtitle span::after {
+        width: 35px;
+    }
+
+    .statistics-features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .quote-footer {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .quote-container p {
+        max-width: 100%;
+    }
+
+    .links-grid {
+        gap: 1rem;
+    }
+
+    .footer {
+        padding: 2rem 5% 1rem;
+    }
+
+}
+
+/* ================================
+   Extra Small - 360px
+================================ */
+
+@media (max-width: 360px) {
+
+    .nav-bar a {
+        font-size: 12px;
+        padding: 5px;
+    }
+
+    .logo-text {
+        font-size: 17px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.7rem;
+    }
+
+    .statistics-features {
+        grid-template-columns: 1fr;
+    }
+
+    .icon {
+        width: 45px;
+        height: 45px;
+    }
+
+}
